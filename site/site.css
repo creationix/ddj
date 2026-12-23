@@ -1,0 +1,130 @@
+/* The violet is the ink of a ditto machine, which made copies too. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f8f8fc, #17132a);
+  --panel: light-dark(#ffffff, #211b3b);
+  --line: light-dark(#d9d5ea, #3b3260);
+  --ink: light-dark(#221a45, #ece8fa);
+  --soft: light-dark(#655d85, #aaa1cb);
+  --violet: light-dark(#4a2fa8, #b9a6ff);
+  --action: light-dark(#4a2fa8, #6a4bd6);
+  --mark: light-dark(#ffe19a, #6b4f0c);
+  --marked: light-dark(#6b4300, #ffe3a1);
+  --string: light-dark(#146b52, #7ed6b4);
+  --number: light-dark(#a8420f, #ffa878);
+  --error: light-dark(#b3261e, #ff9a92);
+  --sans: Optima, Candara, Noto Sans, Segoe UI, system-ui, sans-serif;
+  --mono: ui-monospace, SF Mono, Cascadia Code, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.6 var(--sans); }
+a { color: var(--violet); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 1.65rem; margin: 0 0 0.6em; }
+h3 { font-size: 1.15rem; margin: 1.6em 0 0.4em; }
+code, pre, textarea, .repeats td { font-family: var(--mono); font-variant-ligatures: none; }
+code { font-size: 0.86em; }
+pre { font-size: 14px; line-height: 1.55; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+pre code { font-size: inherit; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.bar nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.bar nav [aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+
+button, .button { min-height: 44px; font: 600 16px/1.2 var(--sans); padding: 9px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.button { display: inline-block; background: var(--action); border-color: var(--action); color: #fff; text-decoration: none; padding: 14px 20px; font-size: 18px; }
+@media (hover: hover) {
+  button:not(:disabled):hover { border-color: var(--violet); }
+  .button:hover { filter: brightness(1.15); }
+  .bar nav a:hover { text-decoration: underline; }
+}
+
+/* Home */
+.home { max-width: 1000px; margin: 0 auto; padding: 40px 20px 40px; }
+.home section { margin-bottom: 72px; }
+.home section > p { max-width: 36em; }
+.intro h1 { font-size: clamp(2.6rem, 8vw, 5rem); letter-spacing: -0.025em; margin: 0 0 0.35em; }
+.intro p { font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.savings { width: 100%; border-collapse: collapse; margin-bottom: 1em; font-variant-numeric: tabular-nums; }
+.savings th, .savings td { text-align: left; font-weight: 400; padding: 9px 20px 9px 0; border-bottom: 1px solid var(--line); }
+.savings thead th { color: var(--soft); font-size: 16px; }
+.savings .wide { width: 38%; padding-right: 0; }
+.savings td.wide { white-space: nowrap; }
+.bar-of { display: inline-block; width: calc(100% - 3.5em); height: 14px; vertical-align: -1px; margin-right: 8px; border-radius: 3px; background: linear-gradient(var(--action) 0 0) 0 / var(--of) 100% no-repeat var(--line); }
+.foot { max-width: 1000px; margin: 0 auto; padding: 0 20px max(32px, env(safe-area-inset-bottom)); color: var(--soft); font-size: 16px; }
+
+/* Code. An editor is a textarea with clear text over a <pre> that shows it in colour. */
+.key { color: var(--violet); }
+.string { color: var(--string); }
+.number { color: var(--number); }
+.ref { color: var(--marked); background: var(--mark); border-radius: 3px; cursor: pointer; }
+.lit { outline: 2px solid var(--violet); outline-offset: 1px; border-radius: 2px; }
+.editor { position: relative; display: grid; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.editor > * { grid-area: 1 / 1; min-width: 0; margin: 0; border: 0; border-radius: 0; padding: 14px 16px; background: none; font: 16px/1.5 var(--mono); letter-spacing: 0; tab-size: 4; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-gutter: stable; }
+.editor pre { overflow: hidden; pointer-events: none; }
+.editor textarea { width: 100%; height: 100%; resize: none; overflow: auto; color: transparent; caret-color: var(--ink); }
+.editor textarea::selection { color: transparent; background: color-mix(in srgb, var(--violet) 30%, transparent); }
+.editor:focus-within { outline: 3px solid var(--violet); outline-offset: 2px; }
+.editor textarea:focus-visible { outline: 0; }
+
+/* The home page's example, with each value's slot under it */
+.slots { margin: 14px 0 0; padding: 14px 16px 24px; font-size: 16px; line-height: 2.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.slots [data-n] { position: relative; }
+.slots [data-n]::after { content: attr(data-n); position: absolute; left: 0; right: 0; top: 1.55em; text-align: center; font-size: 12px; line-height: 1; color: var(--soft); }
+.slots .ref { padding: 3px 2px; }
+.size { margin: 12px 0; color: var(--soft); font-variant-numeric: tabular-nums; }
+.error { color: var(--error); overflow-wrap: anywhere; }
+.said { color: var(--soft); font-size: 16px; overflow-wrap: anywhere; }
+
+/* Converter: the two panes fill the window, and scroll on their own */
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.convert { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 4px max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pane h2 { font-size: 1.1rem; margin: 0 auto 0 0; }
+.pane .editor { flex: 1; min-height: 16rem; }
+.pane .editor > * { position: absolute; inset: 0; height: 100%; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tabs { display: flex; margin-right: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tabs span { display: flex; align-items: center; min-height: 42px; padding: 0 13px; font: 600 16px/1.2 var(--sans); border-radius: 5px; cursor: pointer; }
+.tabs :checked + span { background: var(--action); color: #fff; }
+.tabs :focus-visible + span { outline: 3px solid var(--violet); outline-offset: 1px; }
+.convert .size { margin: 0 0 10px; }
+.scroll { flex: 1; min-height: 0; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+#output { margin: 0; border: 0; padding: 14px 16px; background: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.repeats { width: 100%; border-collapse: collapse; }
+.repeats th, .repeats td { text-align: left; vertical-align: top; padding: 7px 16px 7px 0; border-bottom: 1px solid var(--line); }
+.repeats th { font-size: 16px; font-weight: 400; color: var(--soft); }
+.repeats td { font-size: 14px; }
+.repeats :is(th, td):first-child { padding-left: 16px; }
+.repeats :is(th, td):last-child { width: 100%; overflow-wrap: anywhere; }
+.under { display: flex; gap: 4px 24px; align-items: baseline; min-height: 40px; padding-top: 10px; font-size: 16px; }
+.under label { flex: none; }
+.under .said { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.note { color: var(--soft); font-size: 16px; margin: 10px 0 0; }
+.dropping .editor { outline: 3px dashed var(--violet); }
+@media (min-width: 900px) {
+  .app { height: 100dvh; display: flex; flex-direction: column; }
+  .app .convert { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+}
+@media (max-width: 899px) { .convert { grid-template-columns: minmax(0, 1fr); } }
+
+/* Markdown pages */
+.doc { display: grid; grid-template-columns: 13rem minmax(0, 44rem); gap: 48px; max-width: 1000px; margin: 0 auto; padding: 24px 20px 80px; }
+.doc aside nav { position: sticky; top: 20px; font-size: 16px; }
+.doc aside ul { list-style: none; margin: 0; padding: 0; }
+.doc aside a { display: block; padding: 4px 0; text-decoration: none; }
+.doc h1 { font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; margin-top: 0; }
+.doc main h2 { margin-top: 2em; }
+@media (max-width: 800px) {
+  .doc { grid-template-columns: minmax(0, 1fr); }
+  .doc aside { display: none; }
+  .savings td:nth-child(2), .savings th:nth-child(2):not([scope=row]) { display: none; }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{{description}}">
+<title>{{title}}</title>
+<script type="module">
+import { linkRefs, paint } from '/view.js'
+for (const code of document.querySelectorAll('.language-json, .language-ddj')) { code.innerHTML = paint(code.textContent); linkRefs(code) }
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">dd-json</a>
+  <nav><a href="/convert">Converter</a><a href="/format.md" aria-current="page">Format</a><a href="https://github.com/creationix/ddj">GitHub</a></nav>
+</header>
+<div class="doc">
+<aside><nav aria-label="On this page">{{toc}}</nav></aside>
+<main>{{content}}</main>
+</div>
+</body>
+</html>

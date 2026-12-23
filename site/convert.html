@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dd-json converter</title>
+<meta name="description" content="Convert between JSON and dd-json, and see which values repeat. Runs in your browser.">
+</head>
+<body class="app">
+<header class="bar">
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">dd-json</a>
+  <nav><a href="/convert" aria-current="page">Converter</a><a href="/format.md">Format</a><a href="https://github.com/creationix/ddj">GitHub</a></nav>
+</header>
+<main class="convert" id="drop">
+  <h1 class="hidden">dd-json converter</h1>
+  <section class="pane" aria-label="Input">
+    <div class="tools">
+      <h2>JSON or dd-json</h2>
+      <button type="button" id="open">Open file…</button>
+      <input type="file" id="file" hidden>
+    </div>
+    <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="JSON or dd-json"></textarea>
+    <p class="note">Your document stays in this browser.</p>
+  </section>
+  <section class="pane" aria-label="Output">
+    <div class="tools">
+      <div class="tabs" role="radiogroup" aria-label="Output format">
+        <label><input type="radio" name="view" value="ddj" checked><span>dd-json</span></label>
+        <label><input type="radio" name="view" value="json"><span>JSON</span></label>
+        <label><input type="radio" name="view" value="repeats"><span>Repeats</span></label>
+      </div>
+      <button type="button" id="copy">Copy</button>
+      <button type="button" id="save">Save</button>
+      <button type="button" id="share">Copy link</button>
+    </div>
+    <p id="status" class="size" role="status"></p>
+    <div class="scroll" id="result">
+      <pre id="output"></pre>
+      <table class="repeats" id="repeats" hidden>
+        <thead><tr><th scope="col">Slot</th><th scope="col">References</th><th scope="col">Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="under">
+      <label id="indent-row"><input type="checkbox" id="indent" checked> Indent</label>
+      <span id="said" class="said"></span>
+    </div>
+    <p id="inexact" class="note" hidden></p>
+  </section>
+</main>
+<script type="module" src="/convert.js"></script>
+</body>
+</html>

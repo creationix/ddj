@@ -1,6 +1,6 @@
 {
   "name": "dd-json",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Deduplicated JSON — a JSON superset with implicit-scope deduplication",
   "type": "module",
   "main": "dd-json.ts",
@@ -19,5 +19,9 @@
   },
   "license": "MIT",
   "author": "Tim Caswell",
-  "repository": "creationix/ddj"
+  "homepage": "https://ddj.revision.site",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/creationix/ddj.git"
+  }
 }

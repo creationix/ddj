@@ -2,6 +2,8 @@
 
 Deduplicated JSON — a JSON superset that compresses repetitive data by replacing repeated values with short `@` references.
 
+Try it in the [online converter](https://ddj.revision.site/convert), which runs in your browser.
+
 ```json
 {"name":"Alice","friends":[{"name":"Bob"},{"name":"Alice"}]}
 ```

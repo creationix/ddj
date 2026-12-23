@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dd-json: JSON that says it once</title>
+<meta name="description" content="A superset of JSON that writes each repeated value once, then points back to it. Still text, and still readable.">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/icons/mark.svg" alt="" width="32" height="32">dd-json</a>
+  <nav><a href="/convert">Converter</a><a href="/format.md">Format</a><a href="https://github.com/creationix/ddj">GitHub</a></nav>
+</header>
+<main class="home">
+  <section class="intro">
+    <h1>JSON that says it once</h1>
+    <p>dd-json writes a repeated value the first time, then points back to it with a short <code>@</code> reference. It's still text you can read, search and diff.</p>
+    <p class="actions"><a class="button" href="/convert">Convert a document</a> <a href="/format.md">Read the format</a></p>
+  </section>
+
+  <section class="try" aria-labelledby="try-title">
+    <h2 id="try-title">Type some JSON, watch the repeats go</h2>
+    <textarea id="try" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="try-title">{"captain":{"name":"Alice","ship":"Heron"},"crew":[{"name":"Bob","ship":"Heron"},{"name":"Alice","ship":"Heron"}]}</textarea>
+    <pre class="slots" id="slots"></pre>
+    <p id="size" class="size" role="status"></p>
+    <p id="said" class="said">Each small number is a slot. Point at a reference, or tap it, to see the value it stands for.</p>
+  </section>
+
+  <section>
+    <h2>Counting is the whole protocol</h2>
+    <p>Every string, number, list and object that's written out takes the next number, counting from 0 in base 36. A reference takes none, and neither do <code>true</code>, <code>false</code> and <code>null</code>.</p>
+    <p>The decoder counts the same way as it reads, so there's no table to send along. Any JSON document is already valid dd-json.</p>
+  </section>
+
+  <section>
+    <h2>What it saves depends on what repeats</h2>
+    <table class="savings">
+      <thead><tr><th scope="col">Document</th><th scope="col">JSON</th><th scope="col">dd-json</th><th scope="col" class="wide">Share of the original</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Docs site metadata</th><td>121.5 MB</td><td>14.9 MB</td><td class="wide"><span class="bar-of" style="--of:12.2%"></span> 12%</td></tr>
+        <tr><th scope="row">5,000 Kubernetes pods</th><td>2.1 MB</td><td>322 KB</td><td class="wide"><span class="bar-of" style="--of:14.8%"></span> 15%</td></tr>
+        <tr><th scope="row">npm package metadata</th><td>782 KB</td><td>288 KB</td><td class="wide"><span class="bar-of" style="--of:36.8%"></span> 37%</td></tr>
+        <tr><th scope="row">10,000 GitHub events</th><td>28.3 MB</td><td>12.6 MB</td><td class="wide"><span class="bar-of" style="--of:44.7%"></span> 45%</td></tr>
+        <tr><th scope="row">World countries, GeoJSON</th><td>12.6 MB</td><td>10.4 MB</td><td class="wide"><span class="bar-of" style="--of:82%"></span> 82%</td></tr>
+      </tbody>
+    </table>
+    <p>Map coordinates hardly ever repeat, so there's little to save there. <a href="https://github.com/creationix/ddj#performance">All the measurements</a> include encoding and decoding times.</p>
+  </section>
+
+  <section>
+    <h2>When to use something else</h2>
+    <p>If you want the smallest file to put away, compress your JSON with zstd. dd-json is for data that people and tools still look at: API responses, configs, build manifests and caches. You can compress it too.</p>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+    <h3>TypeScript and JavaScript</h3>
+    <pre>bun add dd-json</pre>
+    <pre>import { encode, decode } from "dd-json"
+
+const text = encode([{ name: "Alice" }, { name: "Alice" }])
+// [{"name":"Alice"},@2]
+
+decode(text)[1].name // "Alice"</pre>
+    <p>The package is TypeScript source, so it needs Bun or a bundler.</p>
+    <h3>Command line</h3>
+    <pre>bun add --global dd-json
+
+ddj data.json      # JSON to dd-json
+ddj data.ddj -J    # and back</pre>
+  </section>
+</main>
+<footer class="foot">Made by <a href="https://creationix.com">Tim Caswell</a>. MIT licensed. <span id="version"></span></footer>
+<script type="module">
+import { decode, encode } from '/lib/dd-json.ts'
+import { scan } from '/scan.js'
+import { editable, linkRefs, paint } from '/view.js'
+const $ = id => document.getElementById(id)
+const input = $('try')
+const hint = $('said').textContent
+const reset = linkRefs($('slots'), text => { $('said').textContent = text || hint })
+const count = text => new TextEncoder().encode(text).length
+function update() {
+  let error = ''
+  try {
+    scan(input.value)
+    const value = decode(input.value)
+    const text = encode(value)
+    $('slots').innerHTML = paint(text)
+    reset()
+    $('size').textContent = `${count(JSON.stringify(value))} bytes as JSON, ${count(text)} as dd-json`
+  } catch (thrown) { error = thrown.message }
+  if (error) $('size').textContent = error
+  $('size').classList.toggle('error', Boolean(error))
+}
+editable(input)
+input.addEventListener('input', update)
+update()
+$('version').textContent = document.querySelector('meta[name="version"]')?.content ?? ''
+</script>
+</body>
+</html>
