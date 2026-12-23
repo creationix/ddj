@@ -62,7 +62,7 @@ const text = encode([{ name: "Alice" }, { name: "Alice" }])
 // [{"name":"Alice"},@2]
 
 decode(text)[1].name // "Alice"</pre>
-    <p>The package is TypeScript source, so it needs Bun or a bundler.</p>
+    <p><a href="https://www.npmjs.com/package/dd-json">dd-json on npm</a> is TypeScript source, so it needs Bun or a bundler.</p>
     <h3>Command line</h3>
     <pre>bun add --global dd-json
 
@@ -70,7 +70,7 @@ ddj data.json      # JSON to dd-json
 ddj data.ddj -J    # and back</pre>
   </section>
 </main>
-<footer class="foot">Made by <a href="https://creationix.com">Tim Caswell</a>. MIT licensed. <span id="version"></span></footer>
+<footer class="foot">Made by <a href="https://creationix.com">Tim Caswell</a>. MIT licensed. <a href="https://www.npmjs.com/package/dd-json">npm</a> <span id="version"></span></footer>
 <script type="module">
 import { decode, encode } from '/lib/dd-json.ts'
 import { scan } from '/scan.js'
